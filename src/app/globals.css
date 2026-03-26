@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+:root {
+  --color-base-dark: #0b0b0b;
+  --color-accent-metal: #B71C1C;
+  --color-accent-glow: #ff3c3c;
+  --color-neutral-carbon: #2a2a2a;
+  --color-neutral-steel: #1b1b1b;
+  --color-white-alpha-03: rgba(255, 255, 255, 0.03);
+  --color-white-alpha-05: rgba(255, 255, 255, 0.05);
+  --color-white-alpha-08: rgba(255, 255, 255, 0.08);
+  --color-white-alpha-10: rgba(255, 255, 255, 0.1);
+  --color-white-alpha-20: rgba(255, 255, 255, 0.2);
+  --color-white-alpha-30: rgba(255, 255, 255, 0.3);
+  --color-white-alpha-40: rgba(255, 255, 255, 0.4);
+  --color-white-alpha-50: rgba(255, 255, 255, 0.5);
+  --color-white-alpha-70: rgba(255, 255, 255, 0.7);
+}
+
+@theme inline {
+  --color-base-dark: var(--color-base-dark);
+  --color-accent-metal: var(--color-accent-metal);
+  --color-neutral-carbon: var(--color-neutral-carbon);
+  --font-heading: var(--font-orbitron), "Orbitron", sans-serif;
+  --font-body: var(--font-rajdhani), "Rajdhani", sans-serif;
+}
+
+/* ───────── GLOBAL RESET ───────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-base-dark);
+  color: #ededed;
+}
+
+/* ───────── SCROLLBAR ───────── */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-base-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-neutral-carbon);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-metal);
+}
+
+/* ───────── SELECTION ───────── */
+::selection {
+  background: var(--color-accent-metal);
+  color: #ffffff;
+}
+
+/* ───────── GLASSMORPHISM ───────── */
+.glass {
+  background: rgba(11, 11, 11, 0.65);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  border-bottom: 1px solid var(--color-white-alpha-05);
+}
+
+/* ───────── GLOW EFFECTS ───────── */
+.glow-red {
+  text-shadow: 0 0 40px rgba(183, 28, 28, 0.4), 0 0 80px rgba(183, 28, 28, 0.15);
+}
+
+.glow-line {
+  box-shadow: 0 0 12px rgba(183, 28, 28, 0.3), 0 0 30px rgba(183, 28, 28, 0.1);
+}
+
+/* ───────── FEATURE CARD ───────── */
+.feature-card {
+  background: linear-gradient(
+    135deg,
+    var(--color-neutral-steel) 0%,
+    var(--color-base-dark) 100%
+  );
+  border: 1px solid var(--color-white-alpha-05);
+  transition: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.feature-card:hover {
+  border-color: var(--color-accent-metal);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(183, 28, 28, 0.08);
+}
+
+/* ───────── ANIMATED GRID BG ───────── */
+.grid-bg {
+  background-image: 
+    linear-gradient(var(--color-white-alpha-03) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-white-alpha-03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ───────── SCAN LINE ───────── */
+@keyframes scanline {
+  0% { transform: translateY(-100vh); }
+  100% { transform: translateY(100vh); }
+}
+
+.scanline::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(183, 28, 28, 0.08) 20%,
+    rgba(183, 28, 28, 0.15) 50%,
+    rgba(183, 28, 28, 0.08) 80%,
+    transparent 100%
+  );
+  animation: scanline 6s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ───────── PULSE DOT ───────── */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; box-shadow: 0 0 4px var(--color-accent-metal); }
+  50% { opacity: 0.5; box-shadow: 0 0 12px var(--color-accent-glow); }
+}
+
+.pulse-dot {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ───────── NOISE TEXTURE ───────── */
+@keyframes noise {
+  0% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -5%); }
+  20% { transform: translate(-10%, 5%); }
+  30% { transform: translate(5%, -10%); }
+  40% { transform: translate(-5%, 15%); }
+  50% { transform: translate(-10%, 5%); }
+  60% { transform: translate(15%, 0); }
+  70% { transform: translate(0, 10%); }
+  80% { transform: translate(-15%, 0); }
+  90% { transform: translate(10%, 5%); }
+  100% { transform: translate(5%, 0); }
+}
+
+.noise-overlay::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  animation: noise 8s steps(10) infinite;
+}
+
+/* ───────── REDUCED MOTION ───────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ───────── UTILITY ───────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ───────── HUD CORNER BRACKETS ───────── */
+.hud-corner {
+  position: absolute;
+}
+.hud-corner-tl {
+  border-top: 1px solid var(--color-white-alpha-10);
+  border-left: 1px solid var(--color-white-alpha-10);
+}
+.hud-corner-tr {
+  border-top: 1px solid var(--color-white-alpha-10);
+  border-right: 1px solid var(--color-white-alpha-10);
+}
+.hud-corner-bl {
+  border-bottom: 1px solid var(--color-white-alpha-10);
+  border-left: 1px solid var(--color-white-alpha-10);
+}
+.hud-corner-br {
+  border-bottom: 1px solid var(--color-white-alpha-10);
+  border-right: 1px solid var(--color-white-alpha-10);
+}
+
+/* ───────── HUD SCANLINE ───────── */
+@keyframes hud-scan {
+  0% { transform: translateY(-100vh); }
+  100% { transform: translateY(100vh); }
+}
+
+.hud-scanline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(183, 28, 28, 0.06) 20%,
+    rgba(183, 28, 28, 0.12) 50%,
+    rgba(183, 28, 28, 0.06) 80%,
+    transparent 100%
+  );
+  animation: hud-scan 8s linear infinite;
+  pointer-events: none;
+}
+
+/* ───────── HUD DATA FLICKER ───────── */
+@keyframes data-flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96% { opacity: 0.4; }
+  97% { opacity: 0.9; }
+  98% { opacity: 0.3; }
+  99% { opacity: 1; }
+}
+
+.hud-flicker {
+  animation: data-flicker 4s ease-in-out infinite;
+}
+
+/* ───────── SECTION CONNECTORS ───────── */
+.section-connector {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 200px;
+  background: linear-gradient(to bottom, var(--color-white-alpha-05), var(--color-accent-metal), var(--color-white-alpha-05));
+  z-index: 5;
+}
+
+/* ───────── TYPOGRAPHY ENHANCEMENTS ───────── */
+.text-justify-balanced {
+  text-wrap: balance;
+}
+
+.tracking-extreme {
+  letter-spacing: 0.5em;
+}
+
+/* ───────── TIMELINE ───────── */
+.timeline-dot {
+  width: 12px;
+  height: 12px;
+  background: var(--color-base-dark);
+  border: 2px solid var(--color-accent-metal);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
